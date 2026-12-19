@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Learn Spanish from beginner to advanced with vocabulary, pronunciation, grammar, stories and exercises.">
+
+    <title>Spanish Learning Academy</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">ES</div>
+            <div>
+                <h2>Spanish Academy</h2>
+                <p>Learn Spanish step by step</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">LEARNING</p>
+
+            <button class="nav-item active"
+                    data-page="dashboard"
+                    onclick="navigateTo('dashboard')">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-item"
+                    data-page="lessons"
+                    onclick="navigateTo('lessons')">
+                <span>▤</span> All Lessons
+            </button>
+
+            <button class="nav-item"
+                    data-page="vocabulary"
+                    onclick="navigateTo('vocabulary')">
+                <span>文</span> Vocabulary
+            </button>
+
+            <button class="nav-item"
+                    data-page="flashcards"
+                    onclick="navigateTo('flashcards')">
+                <span>▣</span> Flashcards
+            </button>
+
+            <button class="nav-item"
+                    data-page="practice"
+                    onclick="navigateTo('practice')">
+                <span>✎</span> Practice & Quizzes
+            </button>
+
+            <button class="nav-item"
+                    data-page="grammar"
+                    onclick="navigateTo('grammar')">
+                <span>📖</span> Grammar
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">MY LEARNING</p>
+
+            <button class="nav-item"
+                    data-page="progress"
+                    onclick="navigateTo('progress')">
+                <span>▥</span> My Progress
+            </button>
+        </div>
+
+
+        <!-- COLOUR THEMES -->
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">PERSONALIZE</p>
+
+            <button class="nav-item"
+                    type="button"
+                    onclick="toggleThemePanel()"
+                    aria-expanded="false"
+                    id="theme-menu-button">
+
+                <span>🎨</span> Colour Themes
+
+            </button>
+
+            <div class="theme-picker hidden" id="theme-picker">
+
+                <p class="theme-picker-heading">Choose your theme</p>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('purple')">
+                    <span class="theme-color-dot" style="--swatch:#6558d3"></span>
+                    Purple Dream
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('green')">
+                    <span class="theme-color-dot" style="--swatch:#16866a"></span>
+                    Forest Green
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('blue')">
+                    <span class="theme-color-dot" style="--swatch:#2477c9"></span>
+                    Ocean Blue
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('orange')">
+                    <span class="theme-color-dot" style="--swatch:#d66b38"></span>
+                    Sunset Orange
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('pink')">
+                    <span class="theme-color-dot" style="--swatch:#c04472"></span>
+                    Rose Pink
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('dark')">
+                    <span class="theme-color-dot" style="--swatch:#344054"></span>
+                    Midnight Dark
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('teal')">
+                    <span class="theme-color-dot" style="--swatch:#168a9a"></span>
+                    Teal Breeze
+                </button>
+
+                <button class="theme-option"
+                        onclick="setAppTheme('olive')">
+                    <span class="theme-color-dot" style="--swatch:#536b35"></span>
+                    Olive Nature
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-level-card">
+                <p>Your learning journey</p>
+                <h3>¡Vamos a aprender!</h3>
+                <span>Let's learn!</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN AREA
+    ========================================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-button"
+                        onclick="toggleSidebar()"
+                        aria-label="Toggle menu">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">
+                        Welcome to your Spanish learning journey.
+                    </p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="level-indicator">
+                    <span class="status-dot"></span>
+                    <span id="current-level">A1 Beginner</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <div class="page-container">
+
+
+            <!-- DASHBOARD -->
+
+            <section class="page active" id="page-dashboard">
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+                        <span class="eyebrow">SPANISH LEARNING ACADEMY</span>
+
+                        <h2>¡Hola! Welcome back.</h2>
+
+                        <p>
+                            Start learning Spanish with vocabulary,
+                            pronunciation, grammar, stories and practice.
+                        </p>
+
+                        <button class="primary-button"
+                                onclick="navigateTo('lessons')">
+                            Explore Lessons →
+                        </button>
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <div class="welcome-circle">¡Hola!</div>
+                        <span>Aprende español</span>
+                        <small>Learn Spanish</small>
+                    </div>
+
+                </div>
+
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Learning Overview</h2>
+                        <p>Track your progress as you learn.</p>
+                    </div>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <div>
+                            <p>Available Lessons</p>
+                            <h3 id="total-lessons">55</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div>
+                            <p>Completed Lessons</p>
+                            <h3 id="completed-lessons">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">文</div>
+                        <div>
+                            <p>Words Learned</p>
+                            <h3 id="learned-words">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">◷</div>
+                        <div>
+                            <p>Learning Streak</p>
+                            <h3 id="learning-streak">0 days</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="content-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Learning Levels</h2>
+                                <p>Choose your Spanish proficiency level.</p>
+                            </div>
+                        </div>
+
+                        <div class="level-grid">
+
+                            <button class="level-card level-a1"
+                                    onclick="filterLessonsByLevel('A1')">
+                                <span class="level-label">BEGINNER</span>
+                                <strong>A1</strong>
+                                <span>Beginner</span>
+                                <small>30 Lessons</small>
+                            </button>
+
+                            <button class="level-card level-a2"
+                                    onclick="filterLessonsByLevel('A2')">
+                                <span class="level-label">ELEMENTARY</span>
+                                <strong>A2</strong>
+                                <span>Elementary</span>
+                                <small>5 Lessons</small>
+                            </button>
+
+                            <button class="level-card level-b1"
+                                    onclick="filterLessonsByLevel('B1')">
+                                <span class="level-label">INTERMEDIATE</span>
+                                <strong>B1</strong>
+                                <span>Intermediate</span>
+                                <small>5 Lessons</small>
+                            </button>
+
+                            <button class="level-card level-b2"
+                                    onclick="filterLessonsByLevel('B2')">
+                                <span class="level-label">UPPER INTERMEDIATE</span>
+                                <strong>B2</strong>
+                                <span>Upper Intermediate</span>
+                                <small>5 Lessons</small>
+                            </button>
+
+                            <button class="level-card level-c1"
+                                    onclick="filterLessonsByLevel('C1')">
+                                <span class="level-label">ADVANCED</span>
+                                <strong>C1</strong>
+                                <span>Advanced</span>
+                                <small>5 Lessons</small>
+                            </button>
+
+                            <button class="level-card level-c2"
+                                    onclick="filterLessonsByLevel('C2')">
+                                <span class="level-label">MASTERY</span>
+                                <strong>C2</strong>
+                                <span>Mastery</span>
+                                <small>5 Lessons</small>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card recent-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Continue Learning</h2>
+                                <p>Return to your recent lesson.</p>
+                            </div>
+                        </div>
+
+                        <div id="recent-lesson">
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <h3>Your journey starts here!</h3>
+                                <p>
+                                    Open your first lesson to begin
+                                    learning Spanish.
+                                </p>
+                                <button class="primary-button"
+                                        onclick="navigateTo('lessons')">
+                                    Start Learning
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Daily Learning Goals</h2>
+                            <p>Small steps lead to big improvements.</p>
+                        </div>
+                    </div>
+
+                    <div class="goals-grid">
+
+                        <div class="goal-item">
+                            <span>Vocabulary</span>
+                            <strong id="daily-words-count">0 / 10</strong>
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     id="daily-words-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-item">
+                            <span>Lessons</span>
+                            <strong id="daily-lessons-count">0 / 1</strong>
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     id="daily-lessons-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-item">
+                            <span>Practice</span>
+                            <strong id="daily-practice-count">0 / 5</strong>
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     id="daily-practice-progress"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALL LESSONS -->
+
+            <section class="page" id="page-lessons">
+
+                <div class="page-intro">
+                    <h2>Spanish Lessons</h2>
+                    <p>
+                        Explore all 55 lessons from beginner to advanced.
+                    </p>
+                </div>
+
+                <div class="filter-bar">
+
+                    <input type="text"
+                           id="lesson-search"
+                           placeholder="Search lessons..."
+                           oninput="renderLessonList()">
+
+                    <select id="lesson-level-filter"
+                            onchange="renderLessonList()">
+                        <option value="ALL">All Levels</option>
+                        <option value="A1">A1 - Beginner</option>
+                        <option value="A2">A2 - Elementary</option>
+                        <option value="B1">B1 - Intermediate</option>
+                        <option value="B2">B2 - Upper Intermediate</option>
+                        <option value="C1">C1 - Advanced</option>
+                        <option value="C2">C2 - Mastery</option>
+                    </select>
+
+                </div>
+
+                <div class="lesson-grid" id="lesson-list">
+                    <div class="loading-state">
+                        Lesson data will appear here.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- VOCABULARY -->
+
+            <section class="page" id="page-vocabulary">
+
+                <div class="page-intro">
+                    <h2>Vocabulary Library</h2>
+                    <p>
+                        Learn Spanish words with English meanings,
+                        pronunciation and example sentences.
+                    </p>
+                </div>
+
+                <div class="vocabulary-summary">
+
+                    <div class="mini-stat">
+                        <strong id="vocabulary-total">0</strong>
+                        <span>Total Words</span>
+                    </div>
+
+                    <div class="mini-stat">
+                        <strong id="vocabulary-learned">0</strong>
+                        <span>Learned</span>
+                    </div>
+
+                    <div class="mini-stat">
+                        <strong id="vocabulary-remaining">0</strong>
+                        <span>Remaining</span>
+                    </div>
+
+                </div>
+
+                <div class="filter-bar vocabulary-filters">
+
+                    <input type="text"
+                           id="vocabulary-search"
+                           placeholder="Search Spanish or English words..."
+                           oninput="renderVocabularyLibrary()">
+
+                    <select id="vocabulary-level-filter"
+                            onchange="renderVocabularyLibrary()">
+                        <option value="ALL">All Levels</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+
+                    <select id="vocabulary-tier-filter"
+                            onchange="renderVocabularyLibrary()">
+                        <option value="ALL">All Categories</option>
+                        <option value="MOST">Mostly Used</option>
+                        <option value="MODERATE">Moderately Used</option>
+                        <option value="LESS">Less Used</option>
+                    </select>
+
+                </div>
+
+                <div class="vocabulary-list" id="vocabulary-list">
+                    <div class="loading-state">
+                        Vocabulary will appear here.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- FLASHCARDS -->
+
+            <section class="page" id="page-flashcards">
+
+                <div class="page-intro">
+                    <h2>Flashcards</h2>
+                    <p>
+                        Improve your memory by reviewing Spanish words.
+                    </p>
+                </div>
+
+                <div class="flashcard-settings">
+
+                    <label for="flashcard-level">Choose Level</label>
+
+                    <select id="flashcard-level"
+                            onchange="startFlashcards()">
+                        <option value="ALL">All Levels</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+
+                </div>
+
+                <div class="flashcard" id="flashcard"
+                onclick="flipFlashcard()">
+           
+               <!-- FRONT: Spanish word only -->
+               <div class="flashcard-front">
+                   <span class="flashcard-label">SPANISH WORD</span>
+           
+                   <h2 id="flashcard-spanish">Hola</h2>
+           
+                   <p id="flashcard-pronunciation">OH-lah</p>
+           
+                   <small>Click to reveal meaning</small>
+               </div>
+           
+               <!-- BACK: English meaning and examples -->
+               <div class="flashcard-back">
+                   <span class="flashcard-label">ENGLISH MEANING</span>
+           
+                   <h2 id="flashcard-english"></h2>
+           
+                   <p id="flashcard-example"></p>
+           
+                   <small id="flashcard-example-translation"></small>
+               </div>
+           
+            </div>
+
+            <!-- PREVIOUS AND NEXT BUTTONS -->
+ 
+            <div class="flashcard-controls">
+ 
+                <button onclick="previousFlashcard()">
+                    ← Previous
+                </button>
+ 
+                <span id="flashcard-counter">0 / 0</span>
+ 
+                <button onclick="nextFlashcard()">
+                    Next →
+                </button>
+ 
+            </div>
+ 
+            <!-- PRONUNCIATION BUTTON -->
+ 
+            <button class="speak-button"
+                    onclick="speakCurrentFlashcard()">
+                🔊 Listen to Pronunciation
+            </button>
+ 
+             </section>
+ 
+ 
+             <!-- PRACTICE AND QUIZZES -->
+
+            <section class="page" id="page-practice">
+
+                <div class="page-intro">
+                    <h2>Practice & Quizzes</h2>
+                    <p>
+                        Test your understanding of Spanish vocabulary,
+                        grammar and sentence formation.
+                    </p>
+                </div>
+
+                <div class="practice-categories">
+
+                    <button class="practice-card"
+                            onclick="startQuiz('vocabulary')">
+                        <div class="practice-icon purple">文</div>
+                        <h3>Vocabulary Quiz</h3>
+                        <p>Test your Spanish word knowledge.</p>
+                        <span>Start Quiz →</span>
+                    </button>
+
+                    <button class="practice-card"
+                            onclick="startQuiz('grammar')">
+                        <div class="practice-icon green">📖</div>
+                        <h3>Grammar Quiz</h3>
+                        <p>Practise Spanish grammar rules.</p>
+                        <span>Start Quiz →</span>
+                    </button>
+
+                    <button class="practice-card"
+                            onclick="startQuiz('mixed')">
+                        <div class="practice-icon orange">✎</div>
+                        <h3>Mixed Quiz</h3>
+                        <p>Test your overall Spanish knowledge.</p>
+                        <span>Start Quiz →</span>
+                    </button>
+
+                </div>
+
+                <div class="content-card quiz-container"
+                     id="quiz-container">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">✎</div>
+                        <h3>Ready to practise?</h3>
+                        <p>Select a quiz above to begin.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GRAMMAR -->
+
+            <section class="page" id="page-grammar">
+
+                <div class="page-intro">
+                    <h2>Spanish Grammar</h2>
+                    <p>
+                        Understand Spanish grammar through simple
+                        explanations and examples.
+                    </p>
+                </div>
+
+                <div class="filter-bar">
+
+                    <select id="grammar-level-filter"
+                            onchange="renderGrammarLibrary()">
+                        <option value="ALL">All Levels</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+
+                </div>
+
+                <div id="grammar-list" class="grammar-list">
+                    <div class="loading-state">
+                        Grammar lessons will appear here.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+
+            <section class="page" id="page-progress">
+
+                <div class="page-intro">
+                    <h2>My Learning Progress</h2>
+                    <p>
+                        Review your completed lessons and vocabulary.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <div>
+                            <p>Lessons Completed</p>
+                            <h3 id="progress-completed">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div>
+                            <p>Words Learned</p>
+                            <h3 id="progress-words">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">✎</div>
+                        <div>
+                            <p>Quizzes Completed</p>
+                            <h3 id="progress-quizzes">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">★</div>
+                        <div>
+                            <p>Average Quiz Score</p>
+                            <h3 id="progress-average">0%</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Level Progress</h2>
+                            <p>Your progress across all CEFR levels.</p>
+                        </div>
+                    </div>
+
+                    <div id="level-progress-list"></div>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Learning Activity</h2>
+                            <p>Your recent learning activity.</p>
+                        </div>
+                    </div>
+
+                    <div id="activity-list">
+                        <p class="muted-text">
+                            Your activity will appear here.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- INDIVIDUAL LESSON DETAIL -->
+
+            <section class="page" id="page-lesson-detail">
+
+                <button class="back-button"
+                        onclick="navigateTo('lessons')">
+                    ← Back to Lessons
+                </button>
+
+                <div id="lesson-detail-content">
+
+                    <div class="loading-state">
+                        Select a lesson to begin.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+        <footer class="footer">
+            <p>Spanish Learning Academy 3.4</p>
+            <p>Aprender es crecer — Learning is growing.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =============================================
+     APPLICATION JAVASCRIPT FILES
+     These files will be provided in later parts.
+============================================== -->
+
+<script defer src="js/speech.js"></script>
+<script defer src="js/lessons.js"></script>
+<script defer src="js/vocabulary.js"></script>
+<script defer src="js/practice.js"></script>
+<script defer src="js/app.js"></script>
+
+
+<!-- =============================================
+     A1 LESSON DATA — 30 FILES
+============================================== -->
+
+<script defer src="data/a1/a1-01.js"></script>
+<script defer src="data/a1/a1-02.js"></script>
+<script defer src="data/a1/a1-03.js"></script>
+<script defer src="data/a1/a1-04.js"></script>
+<script defer src="data/a1/a1-05.js"></script>
+<script defer src="data/a1/a1-06.js"></script>
+<script defer src="data/a1/a1-07.js"></script>
+<script defer src="data/a1/a1-08.js"></script>
+<script defer src="data/a1/a1-09.js"></script>
+<script defer src="data/a1/a1-10.js"></script>
+<script defer src="data/a1/a1-11.js"></script>
+<script defer src="data/a1/a1-12.js"></script>
+<script defer src="data/a1/a1-13.js"></script>
+<script defer src="data/a1/a1-14.js"></script>
+<script defer src="data/a1/a1-15.js"></script>
+<script defer src="data/a1/a1-16.js"></script>
+<script defer src="data/a1/a1-17.js"></script>
+<script defer src="data/a1/a1-18.js"></script>
+<script defer src="data/a1/a1-19.js"></script>
+<script defer src="data/a1/a1-20.js"></script>
+<script defer src="data/a1/a1-21.js"></script>
+<script defer src="data/a1/a1-22.js"></script>
+<script defer src="data/a1/a1-23.js"></script>
+<script defer src="data/a1/a1-24.js"></script>
+<script defer src="data/a1/a1-25.js"></script>
+<script defer src="data/a1/a1-26.js"></script>
+<script defer src="data/a1/a1-27.js"></script>
+<script defer src="data/a1/a1-28.js"></script>
+<script defer src="data/a1/a1-29.js"></script>
+<script defer src="data/a1/a1-30.js"></script>
+
+
+<!-- =============================================
+     A2 LESSON DATA — 5 FILES
+============================================== -->
+
+<script defer src="data/a2/a2-01.js"></script>
+<script defer src="data/a2/a2-02.js"></script>
+<script defer src="data/a2/a2-03.js"></script>
+<script defer src="data/a2/a2-04.js"></script>
+<script defer src="data/a2/a2-05.js"></script>
+
+
+<!-- =============================================
+     B1 LESSON DATA — 5 FILES
+============================================== -->
+
+<script defer src="data/b1/b1-01.js"></script>
+<script defer src="data/b1/b1-02.js"></script>
+<script defer src="data/b1/b1-03.js"></script>
+<script defer src="data/b1/b1-04.js"></script>
+<script defer src="data/b1/b1-05.js"></script>
+
+
+<!-- =============================================
+     B2 LESSON DATA — 5 FILES
+============================================== -->
+
+<script defer src="data/b2/b2-01.js"></script>
+<script defer src="data/b2/b2-02.js"></script>
+<script defer src="data/b2/b2-03.js"></script>
+<script defer src="data/b2/b2-04.js"></script>
+<script defer src="data/b2/b2-05.js"></script>
+
+
+<!-- =============================================
+     C1 LESSON DATA — 5 FILES
+============================================== -->
+
+<script defer src="data/c1/c1-01.js"></script>
+<script defer src="data/c1/c1-02.js"></script>
+<script defer src="data/c1/c1-03.js"></script>
+<script defer src="data/c1/c1-04.js"></script>
+<script defer src="data/c1/c1-05.js"></script>
+
+
+<!-- =============================================
+     C2 LESSON DATA — 5 FILES
+============================================== -->
+
+<script defer src="data/c2/c2-01.js"></script>
+<script defer src="data/c2/c2-02.js"></script>
+<script defer src="data/c2/c2-03.js"></script>
+<script defer src="data/c2/c2-04.js"></script>
+<script defer src="data/c2/c2-05.js"></script>
+
+
+
+
+<script>
+    /* =========================================
+       APPLICATION THEME MANAGEMENT
+    ========================================= */
+    
+    const availableThemes = [
+        "purple",
+        "green",
+        "blue",
+        "orange",
+        "pink",
+        "dark",
+        "teal",
+        "olive"
+    ];
+    
+    /* Change application theme */
+    
+    function setAppTheme(themeName) {
+    
+        if (!availableThemes.includes(themeName)) {
+            return;
+        }
+    
+        document.body.setAttribute("data-theme", themeName);
+    
+        // Save selected theme
+        try {
+            localStorage.setItem("spanishAcademyTheme", themeName);
+        } catch (error) {
+            console.warn("Could not save theme preference.", error);
+        }
+    
+        updateThemeSelection();
+    }
+    
+    /* Highlight selected theme */
+    
+    function updateThemeSelection() {
+    
+        const currentTheme =
+            document.body.getAttribute("data-theme") || "purple";
+    
+        document.querySelectorAll(".theme-option").forEach(button => {
+    
+            const onclickText = button.getAttribute("onclick") || "";
+    
+            const isSelected = onclickText.includes(
+                "setAppTheme('" + currentTheme + "')"
+            );
+    
+            button.classList.toggle("selected", isSelected);
+    
+            button.setAttribute("aria-pressed", isSelected);
+    
+        });
+    }
+    
+    /* Open / close theme panel */
+    
+    function toggleThemePanel() {
+    
+        const panel = document.getElementById("theme-picker");
+        const menuButton = document.getElementById("theme-menu-button");
+    
+        if (!panel || !menuButton) {
+            return;
+        }
+    
+        panel.classList.toggle("hidden");
+    
+        menuButton.setAttribute(
+            "aria-expanded",
+            !panel.classList.contains("hidden")
+        );
+    }
+    
+    /* Restore saved theme when application opens */
+    
+    (function initializeAppTheme() {
+    
+        let savedTheme = "purple";
+    
+        try {
+            savedTheme =
+                localStorage.getItem("spanishAcademyTheme") || "purple";
+        } catch (error) {
+            console.warn("Could not load saved theme.", error);
+        }
+    
+        if (!availableThemes.includes(savedTheme)) {
+            savedTheme = "purple";
+        }
+    
+        document.body.setAttribute("data-theme", savedTheme);
+    
+        updateThemeSelection();
+    
+    })();
+    </script>
+    
+
+</body>
+</html>
